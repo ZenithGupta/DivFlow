@@ -39,36 +39,54 @@ const Navbar = () => {
           </Link>
         </div>
         <div className="links">
-          <span>Fiverr Buisness</span>
+          <span>Fiverr Business</span>
           <span>Explore</span>
           <span>English</span>
           {!currentUser && (
-            <Link className="link" to="login">
+            <Link className="link" to="/login">
               Sign in
             </Link>
           )}
-            
-          {!currentUser?.isSeller && <Link className="link" to="/register"><span>Become a Seller</span></Link>}
+
+          {/* FIX: Only show "Become a Seller" if the user is NOT logged in */}
+          {!currentUser && (
+            <Link className="link" to="/register">
+              <span>Become a Seller</span>
+            </Link>
+          )}
+
           {currentUser && (
             <div className="user" onClick={() => setOpen(!open)}>
-              <img src={currentUser?.img || "./img/noavatar.png"} alt="" />
+              <img src={currentUser?.img || "/img/noavatar.png"} alt="" />
               <span>{currentUser?.username}</span>
               {open && (
                 <div className="options">
+                  {/* IF USER IS A SELLER (FREELANCER) */}
                   {currentUser?.isSeller && (
                     <>
-                      <Link className="link" to="mygigs">
+                      <Link className="link" to="/mygigs">
                         Gigs
                       </Link>
-                      <Link className="link" to="add">
+                      <Link className="link" to="/add">
                         Add New Gig
                       </Link>
                     </>
                   )}
-                  <Link className="link" to="orders">
+                  {/* IF USER IS A CLIENT */}
+                  {!currentUser?.isSeller && (
+                    <>
+                      <Link className="link" to="/my-jobs">
+                        My Jobs
+                      </Link>
+                      <Link className="link" to="/post-job">
+                        Post a Job
+                      </Link>
+                    </>
+                  )}
+                  <Link className="link" to="/orders">
                     Orders
                   </Link>
-                  <Link className="link" to="messages">
+                  <Link className="link" to="/messages">
                     Messages
                   </Link>
                   <Link className="link" onClick={handleLogout}>
@@ -85,16 +103,15 @@ const Navbar = () => {
           )}
         </div>
       </div>
-      {active ||
-        (pathname !== "/" && (
-          <>
-            <hr />
-            <div className="menu">
-              <span>Test 01</span>
-              <span>Test 02</span>
-            </div>
-          </>
-        ))}
+      {(active || pathname !== "/") && (
+        <>
+          <hr />
+          <div className="menu">
+            <span>Test 01</span>
+            <span>Test 02</span>
+          </div>
+        </>
+      )}
     </div>
   );
 };

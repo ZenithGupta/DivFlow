@@ -1,0 +1,69 @@
+.post-job {
+  display: flex;
+  justify-content: center;
+  padding: 50px 0;
+  background-color: #f7f7f7;
+
+  .container {
+    width: 100%;
+    max-width: 700px;
+    padding: 40px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        label {
+          color: #555;
+          font-weight: 500;
+        }
+
+        input, textarea {
+          padding: 12px;
+          border: 1px solid #ccc;
+          border-radius: 4px;
+          font-size: 16px;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+      }
+
+      button {
+        padding: 15px;
+        background-color: #1dbf73;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+
+        &:hover {
+          background-color: #19a463;
+        }
+
+        &:disabled {
+          background-color: #ccc;
+        }
+      }
+    }
+  }
+}

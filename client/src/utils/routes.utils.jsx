@@ -15,6 +15,10 @@ import {
   Register,
   Pay,
   Success,
+  // ADD THESE
+  PostJob,
+  MyJobs,
+  ViewBids,
 } from "../pages";
 
 import { Navbar, Footer } from "../components";
@@ -31,6 +35,7 @@ const Layout = () => {
     </QueryClientProvider>
   );
 };
+
 const Routes = [
   {
     path: "/",
@@ -76,6 +81,19 @@ const Routes = [
         path: "/success",
         element: <Success />,
       },
+      // --- FIX: ADDED NEW ROUTES HERE ---
+      {
+        path: "/post-job",
+        element: <PostJob />,
+      },
+      {
+        path: "/my-jobs",
+        element: <MyJobs />,
+      },
+      {
+        path: "/my-jobs/:jobId/bids",
+        element: <ViewBids />,
+      },
     ],
   },
   {
@@ -89,3 +107,4 @@ const Routes = [
 ];
 
 export default Routes;
+

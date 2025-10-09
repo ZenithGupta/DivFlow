@@ -17,7 +17,7 @@ const Add = () => {
 
   const mutation = useMutation({
     mutationFn: (gig) =>
-      request.post("/gigs", gig).then((res) => res.data.data),
+      request.post("http://localhost:8080/api/gigs", gig).then((res) => res.data.data),
     onSuccess: () => queryClient.invalidateQueries("myGigs"),
   });
 

@@ -4,6 +4,7 @@ const cookieParser = require("cookie-parser");
 const cors = require("cors");
 const morgan = require("morgan");
 const connectDB = require("./config/db");
+const jobRouter = require("./routes/job.route");
 
 // --- Import Routes ---
 const authRouter = require("./routes/auth.route");
@@ -36,7 +37,7 @@ app.use("/api/auth", authRouter);
 app.use("/api/users", userRouter); // Standard REST practice is to use plural "users"
 app.use("/api/gigs", gigRouter);
 app.use("/api/conversations", conversationRouter); // Standard REST practice is to use plural "conversations"
-
+app.use("/api/jobs", jobRouter);
 // --- Global Error Handling Middleware ---
 // This should be the last 'app.use()'
 app.use((err, req, res, next) => {

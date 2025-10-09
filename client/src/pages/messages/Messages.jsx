@@ -8,17 +8,21 @@ import request from "../../utils/request.utils";
 
 const Messages = () => {
   const queryClient = useQueryClient();
+  const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
   const mutation = useMutation({
-    mutationFn: ({ id }) => request.patch(`/conversation/${id}`),
+    // FIX: Changed "conversation" to "conversations"
+    mutationFn: ({ id }) => request.patch(`/conversations/${id}`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["conversations"] });
     },
   });
+
   const { data, isLoading, isError } = useQuery({
     queryKey: ["conversations"],
-    queryFn: () => request.get("/conversation").then((res) => res.data.data),
+    // FIX: Changed "conversation" to "conversations"
+    queryFn: () => request.get("http://localhost:8080/api/conversations").then((res) => res.data.data),
   });
-  const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
   if (isLoading) return <div>Loading...</div>;
   if (isError) return <div>Error</div>;
@@ -27,13 +31,11 @@ const Messages = () => {
     mutation.mutate({ id });
   };
 
-  const msg =
-    "Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus, sapiente.";
   return (
     <div className="messages">
       <div className="container">
         <div className="title">
-          <h1>Orders</h1>
+          <h1>Messages</h1>
         </div>
         <table>
           <tbody>
@@ -43,7 +45,7 @@ const Messages = () => {
               <th>Date</th>
               <th>Action</th>
             </tr>
-            {!isLoading && data.length > 0 ? (
+            {data && data.length > 0 ? (
               data.map((conversation) => (
                 <tr
                   className={
@@ -62,7 +64,7 @@ const Messages = () => {
 
                   <td>
                     <Link to={`/message/${conversation.id}`} className="link">
-                      {conversation.lastMessage.substring(0, 100)}...
+                      {conversation.lastMessage?.substring(0, 100)}...
                     </Link>
                   </td>
                   <td>{moment(conversation.updatedAt).fromNow()}</td>
@@ -81,7 +83,14 @@ const Messages = () => {
                 </tr>
               ))
             ) : (
-              <div className="no-msg">No messages</div>
+              <tr>
+                <td
+                  colSpan="4"
+                  style={{ textAlign: "center", padding: "20px" }}
+                >
+                  No messages found.
+                </td>
+              </tr>
             )}
           </tbody>
         </table>
