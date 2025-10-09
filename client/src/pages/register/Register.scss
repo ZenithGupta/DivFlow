@@ -1,107 +1,146 @@
-.register {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  
-    form {
-      width: 960px;
-      padding: 100px 0px;
+.register-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 120px); // Adjust based on navbar/footer height
+  text-align: center;
+  background-color: #f7f7f7;
+
+  .container {
+    padding: 50px;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 700px;
+
+    h1 {
+      color: #333;
+      margin-bottom: 40px;
+      font-weight: 600;
+    }
+
+    .options {
       display: flex;
-      gap: 120px;
-  
-      h1 {
-        color: gray;
-        margin-bottom: 20px;
-      }
-  
-      .left,
-      .right {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        justify-content: space-between;
-  
-        label {
-          color: gray;
-          font-size: 18px;
-        }
-  
-        input,
-        textarea {
-          padding: 20px;
-          border: 1px solid rgb(216, 214, 214);
-        }
-  
-        button {
-          border: none;
-          padding: 20px;
-          color: white;
-          font-weight: 500;
-          font-size: 18px;
-          background-color: #1dbf73;
-          cursor: pointer;
-        }
-  
-        .toggle {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-  
-          .switch {
-            position: relative;
-            display: inline-block;
-            width: 50px;
-            height: 24px;
-          }
-  
-          /* Hide default HTML checkbox */
-          .switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-          }
-  
-          .slider {
-            position: absolute;
-            cursor: pointer;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: #ccc;
-            -webkit-transition: 0.4s;
-            transition: 0.4s;
-            border-radius: 24px;
-          }
-  
-          .slider:before {
-            position: absolute;
-            content: "";
-            height: 16px;
-            width: 16px;
-            left: 4px;
-            bottom: 4px;
-            background-color: white;
-            -webkit-transition: 0.4s;
-            transition: 0.4s;
-            border-radius: 50%;
-          }
-  
-          input:checked + .slider {
-            background-color: #2196f3;
-          }
-  
-          input:focus + .slider {
-            box-shadow: 0 0 1px #2196f3;
-          }
-  
-          input:checked + .slider:before {
-            -webkit-transform: translateX(26px);
-            -ms-transform: translateX(26px);
-            transform: translateX(26px);
-          }
+      flex-direction: row; // Changed from column
+      gap: 30px; // Increased gap for visual separation
+
+      button {
+        flex: 1; // Make buttons take equal space
+        padding: 40px 20px; // Increased padding for a card-like feel
+        border: 2px solid #ddd;
+        border-radius: 8px; // More rounded corners
+        background-color: #fff;
+        color: #333;
+        font-size: 18px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+
+        &:hover {
+          border-color: #1dbf73;
+          color: #1dbf73;
+          transform: translateY(-5px);
+          box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
         }
       }
     }
   }
+}
+
+.register {
+  display: flex;
+  justify-content: center;
+  padding: 50px 0;
+
+  form {
+    width: 100%;
+    max-width: 600px;
+    padding: 40px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+    h1,
+    h2 {
+      color: #444;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #eee;
+      margin: 10px 0;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      color: #666;
+      font-size: 16px;
+    }
+
+    input,
+    textarea {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+      &:focus {
+        outline: none;
+        border-color: #1dbf73;
+      }
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    button {
+      border: none;
+      padding: 15px;
+      color: white;
+      font-weight: 500;
+      font-size: 18px;
+      background-color: #1dbf73;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+
+      &:hover {
+        background-color: #19a463;
+      }
+      &:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+      }
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 10px;
+      color: #555;
+
+      a {
+        margin-left: 5px;
+        text-decoration: none;
+        color: #1dbf73;
+        font-weight: 500;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}

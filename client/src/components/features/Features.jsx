@@ -82,8 +82,9 @@ const Features = () => {
               <button>Explore Fiverr Business</button>
             </div>
           </div>
-          <div className="item">
-            <img src="https://fiverr-res.cloudinary.com/q_auto,f_auto,w_870,dpr_1.0/v1/attachments/generic_asset/asset/d9c17ceebda44764b591a8074a898e63-1599597624757/business-desktop-870-x1.png" />
+            <div className="item">
+            {/* FIX: Replaced the broken image link with a working one */}
+            <img src="https://fiverr-res.cloudinary.com/q_auto,f_auto,w_870,dpr_2.0/v1/attachments/generic_asset/asset/51c34d75425619a99ad9a770335ea52f-1690284929367/business-desktop-2x.png" />
           </div>
         </div>
       </div>

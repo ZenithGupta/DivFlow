@@ -10,7 +10,7 @@ const Message = () => {
   const mutation = useMutation({
     mutationFn: (data) =>
       request
-        .post(`/conversation/${data.convesationId}/messages`, data)
+        .post(`http://localhost:8080/api/conversation/${data.convesationId}/messages`, data)
         .then((res) => res.data.data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["messages"] });

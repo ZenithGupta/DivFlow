@@ -10,3 +10,8 @@ export { default as Orders } from "./orders/Orders.jsx";
 export { default as Register } from "./register/Register.jsx";
 export { default as Pay } from "./pay/Pay.jsx";
 export { default as Success } from "./success/Success.jsx";
+// --- FIX: ADDED MISSING PAGE EXPORTS ---
+export { default as PostJob } from "./PostJob/PostJob.jsx";
+export { default as MyJobs } from "./MyJobs/MyJobs.jsx";
+export { default as ViewBids } from "./ViewBids/ViewBids.jsx";
+
