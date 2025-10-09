@@ -23,7 +23,7 @@ const Navbar = () => {
   }, []);
 
   const handleLogout = async () => {
-    await request.post("/auth/logout");
+    await request.post("http://localhost:8080/api/auth/logout");
     localStorage.removeItem("currentUser");
     navigate("/");
   };

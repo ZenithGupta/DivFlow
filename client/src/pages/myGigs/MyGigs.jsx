@@ -17,7 +17,7 @@ const MyGigs = () => {
     queryKey: ["myGigs"],
     queryFn: () =>
       request
-        .get(`/gigs?userId=${currentUser._id}`)
+        .get(`http://localhost:8080/api/gigs?userId=${currentUser._id}`)
         .then((res) => res.data.data),
   });
   const currentUser = JSON.parse(localStorage.getItem("currentUser"));

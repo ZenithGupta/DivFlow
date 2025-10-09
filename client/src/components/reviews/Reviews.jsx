@@ -11,7 +11,7 @@ const Reviews = () => {
   const { data, isError, isLoading } = useQuery({
     queryKey: ["reviews"],
     queryFn: () =>
-      request.get(`/gigs/${id}/reviews`).then((res) => res.data.data),
+      request.get(`http://localhost:8080/api/gigs/${id}/reviews`).then((res) => res.data.data),
   });
 
   const mutation = useMutation({
