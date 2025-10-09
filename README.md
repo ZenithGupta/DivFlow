@@ -1,2 +1,1 @@
-DivFlow 
-A freelancer website which promotes collaboration
+DivFlow : A freelancer website which promotes collaboration
