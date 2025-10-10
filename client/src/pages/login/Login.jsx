@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import axios from "axios"; // FIX: Replaced custom utility with standard axios
+import request from "../../utils/request.utils";
+import "./Login.scss";
 
 // FIX: All styles are now included directly in the component
 // to resolve the ".scss" file import error.
@@ -78,7 +79,8 @@ const Login = () => {
     e.preventDefault();
     setError(null);
     try {
-      const res = await axios.post("http://localhost:8080/api/auth/login", {
+      // Use the 'request' utility which has withCredentials: true
+      const res = await request.post("/auth/login", {
         username,
         password,
       });
@@ -95,11 +97,11 @@ const Login = () => {
   };
 
   return (
-    <div style={styles.login}>
-      <div style={styles.container}>
-        <form style={styles.form} onSubmit={handleSubmit}>
-          <h1 style={styles.h1}>Sign in</h1>
-          <label htmlFor="username" style={styles.label}>
+    <div className="login">
+      <div className="container">
+        <form onSubmit={handleSubmit}>
+          <h1>Sign in</h1>
+          <label htmlFor="username">
             Username
           </label>
           <input
@@ -107,28 +109,26 @@ const Login = () => {
             name="username"
             type="text"
             placeholder="johndoe"
-            style={styles.input}
             onChange={(e) => setUsername(e.target.value)}
           />
 
-          <label htmlFor="password" style={styles.label}>
+          <label htmlFor="password">
             Password
           </label>
           <input
             id="password"
             name="password"
             type="password"
-            style={styles.input}
             onChange={(e) => setPassword(e.target.value)}
           />
-          <button type="submit" style={styles.button}>
+          <button type="submit">
             Login
           </button>
-          {error && <span style={styles.errorMessage}>{error}</span>}
+          {error && <span>{error}</span>}
         </form>
-        <div style={styles.signup}>
-          <span>New to Fiverr?</span>
-          <Link style={styles.link} to="/register">
+        <div className="signup" style={{textAlign: "center", marginTop: "10px"}}>
+          <span>New to DivFlow?</span>
+          <Link to="/register" style={{marginLeft: "5px", color: "#1dbf73", fontWeight: "500"}}>
             Register
           </Link>
         </div>
@@ -138,4 +138,3 @@ const Login = () => {
 };
 
 export default Login;
-

@@ -1,0 +1,58 @@
+.task-card {
+    background-color: #fff;
+    border-radius: 6px;
+    padding: 15px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    cursor: grab;
+
+    .task-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 10px;
+
+        h4 {
+            margin: 0;
+            font-size: 16px;
+        }
+        .assigned-to img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+        }
+    }
+
+    .task-desc {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 15px;
+    }
+
+    .task-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+
+        .deadline {
+            color: #888;
+        }
+
+        select {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 4px 6px;
+        }
+
+        .status-tag {
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 12px;
+            text-transform: capitalize;
+            
+            &.todo { background-color: #f0f0f0; color: #555; }
+            &.in-progress { background-color: #e6f7ff; color: #1890ff; }
+            &.completed { background-color: #f6ffed; color: #52c41a; }
+        }
+    }
+}

@@ -21,7 +21,7 @@ const PostJob = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      await request.post("/jobs", job);
+    await request.post("http://localhost:8080/api/jobs", job);
       setLoading(false);
       navigate("/my-jobs");
     } catch (err) {

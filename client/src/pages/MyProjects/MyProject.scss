@@ -1,0 +1,85 @@
+.my-projects {
+  display: flex;
+  justify-content: center;
+  padding: 50px 0;
+  min-height: calc(100vh - 200px);
+  background-color: #f7f7f7;
+
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    .title {
+      margin-bottom: 30px;
+      h1 {
+        color: #333;
+      }
+    }
+
+    .project-list {
+      table {
+        width: 100%;
+        border-collapse: collapse;
+
+        th, td {
+          padding: 15px;
+          text-align: left;
+          border-bottom: 1px solid #e5e5e5;
+        }
+
+        th {
+          color: #555;
+          font-weight: 600;
+        }
+
+        td {
+          color: #444;
+
+          .status {
+            text-transform: capitalize;
+            font-weight: 500;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 14px;
+
+            &.in-progress {
+              background-color: #e6f7ff;
+              color: #1890ff;
+            }
+            &.completed {
+              background-color: #f6ffed;
+              color: #52c41a;
+            }
+          }
+
+          .view-btn {
+            background-color: #1dbf73;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.2s ease;
+
+            &:hover {
+                background-color: #17a965;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .loading,
+  .error {
+    text-align: center;
+    font-size: 18px;
+    color: #555;
+    padding-top: 50px;
+  }
+}

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-
 import "./Navbar.scss";
 import request from "../../utils/request.utils";
 
@@ -8,7 +7,6 @@ const Navbar = () => {
   const navigate = useNavigate();
   const [active, setActive] = useState(false);
   const [open, setOpen] = useState(false);
-
   const { pathname } = useLocation();
 
   const isActive = () => {
@@ -34,46 +32,55 @@ const Navbar = () => {
       <div className="container">
         <div className="logo">
           <Link className="link" to="/">
-            <span className="text">fiverr</span>
+            <span className="text">DivFlow</span>
             <span className="dot">.</span>
           </Link>
         </div>
         <div className="links">
-          <span>Fiverr Business</span>
           <span>Explore</span>
-          <span>English</span>
           {!currentUser && (
             <Link className="link" to="/login">
               Sign in
             </Link>
           )}
-
-          {/* FIX: Only show "Become a Seller" if the user is NOT logged in */}
-          {!currentUser && (
-            <Link className="link" to="/register">
-              <span>Become a Seller</span>
-            </Link>
-          )}
-
-          {currentUser && (
+          {!currentUser?.isSeller && <span>Become a Seller</span>}
+          {currentUser ? (
             <div className="user" onClick={() => setOpen(!open)}>
               <img src={currentUser?.img || "/img/noavatar.png"} alt="" />
               <span>{currentUser?.username}</span>
               {open && (
                 <div className="options">
-                  {/* IF USER IS A SELLER (FREELANCER) */}
-                  {currentUser?.isSeller && (
+                  {/* --- Common Links (Visible to ALL Users) --- */}
+                  <Link className="link" to="/my-projects">
+                    My Projects
+                  </Link>
+                  <Link className="link" to="/orders">
+                    Orders
+                  </Link>
+                  {/* The "/messages" link has been removed from here */}
+
+                  <hr />
+
+                  {/* --- Freelancer-Only Links --- */}
+                  {currentUser.isSeller && (
                     <>
+                      <Link className="link" to="/jobs">
+                        Browse Jobs
+                      </Link>
+                      <Link className="link" to="/requests">
+                        Browse Requests
+                      </Link>
                       <Link className="link" to="/mygigs">
-                        Gigs
+                        My Gigs
                       </Link>
                       <Link className="link" to="/add">
                         Add New Gig
                       </Link>
                     </>
                   )}
-                  {/* IF USER IS A CLIENT */}
-                  {!currentUser?.isSeller && (
+
+                  {/* --- Client-Only Links --- */}
+                  {!currentUser.isSeller && (
                     <>
                       <Link className="link" to="/my-jobs">
                         My Jobs
@@ -83,35 +90,22 @@ const Navbar = () => {
                       </Link>
                     </>
                   )}
-                  <Link className="link" to="/orders">
-                    Orders
-                  </Link>
-                  <Link className="link" to="/messages">
-                    Messages
-                  </Link>
+
+                  <hr />
+                  
                   <Link className="link" onClick={handleLogout}>
                     Logout
                   </Link>
                 </div>
               )}
             </div>
-          )}
-          {!currentUser && (
+          ) : (
             <Link className="link" to="/register">
               <button>Join</button>
             </Link>
           )}
         </div>
       </div>
-      {(active || pathname !== "/") && (
-        <>
-          <hr />
-          <div className="menu">
-            <span>Test 01</span>
-            <span>Test 02</span>
-          </div>
-        </>
-      )}
     </div>
   );
 };

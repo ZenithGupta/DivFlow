@@ -1,0 +1,115 @@
+.browse-requests {
+  display: flex;
+  justify-content: center;
+  padding: 50px 20px;
+  background-color: #f7f7f7;
+  min-height: calc(100vh - 120px);
+
+  .container {
+    width: 100%;
+    max-width: 960px;
+
+    .title {
+      text-align: center;
+      margin-bottom: 40px;
+      h1 {
+        color: #333;
+        margin-bottom: 10px;
+      }
+      p {
+        color: #666;
+        font-size: 18px;
+      }
+    }
+
+    .request-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+
+      .request-card {
+        padding: 25px;
+        background-color: #fff;
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        
+        .request-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 15px;
+
+          h3 {
+            color: #444;
+            font-size: 20px;
+            margin: 0;
+          }
+
+          .payment {
+            font-weight: 600;
+            font-size: 18px;
+            color: #1dbf73;
+          }
+        }
+        
+        .skills {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+
+            .skill-tag {
+                background-color: #eef;
+                padding: 4px 10px;
+                border-radius: 12px;
+                font-size: 12px;
+                font-weight: 500;
+            }
+        }
+
+        .description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .request-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .lead-info {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                
+                img {
+                    width: 30px;
+                    height: 30px;
+                    border-radius: 50%;
+                }
+                span {
+                    color: #777;
+                    font-weight: 500;
+                }
+            }
+
+            .apply-btn {
+                background-color: #007bff;
+                color: white;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 16px;
+                font-weight: 500;
+
+                &:hover {
+                    background-color: #0069d9;
+                }
+            }
+        }
+      }
+    }
+  }
+}

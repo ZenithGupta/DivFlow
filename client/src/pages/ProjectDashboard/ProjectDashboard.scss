@@ -1,0 +1,108 @@
+.project-dashboard {
+  padding: 50px 20px;
+  background-color: #f7f7f7;
+  min-height: calc(100vh - 120px);
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .project-header {
+    background-color: #fff;
+    padding: 20px 30px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #e5e5e5;
+
+    h1 { margin: 0; color: #333; }
+    .project-status {
+      margin-top: 5px;
+      color: #777;
+      span {
+        text-transform: capitalize;
+        font-weight: 500;
+        color: #1890ff;
+      }
+    }
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    h2 { color: #444; margin: 0;}
+  }
+
+  .action-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    &:hover { background-color: #0069d9; }
+  }
+
+  .panel-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e5e5e5;
+    margin-bottom: 20px;
+    &.full-width-card {
+        padding: 10px;
+    }
+  }
+
+  .collaboration-zone {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+
+    h2 { margin-top: 0; }
+
+    .chat-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    .chat-list-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+
+        &:hover { background-color: #f0f0f0; }
+        &.active { background-color: #e6f7ff; }
+
+        img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        span { font-weight: 500; }
+    }
+  }
+
+  // Styles for recruitment section
+  .recruitment-panel {
+    .panel-card p .status {
+        text-transform: capitalize;
+        font-weight: 500;
+        &.open { color: #52c41a; }
+        &.closed { color: #f5222d; }
+    }
+  }
+}
