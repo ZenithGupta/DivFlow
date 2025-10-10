@@ -1,0 +1,110 @@
+.browse-jobs {
+  display: flex;
+  justify-content: center;
+  padding: 50px 20px;
+  background-color: #f7f7f7;
+  min-height: calc(100vh - 120px);
+
+  .container {
+    width: 100%;
+    max-width: 960px;
+
+    .title {
+      text-align: center;
+      margin-bottom: 40px;
+      h1 {
+        color: #333;
+        margin-bottom: 10px;
+      }
+      p {
+        color: #666;
+        font-size: 18px;
+      }
+    }
+
+    .job-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+
+      .job-card {
+        padding: 25px;
+        background-color: #fff;
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        transition: box-shadow 0.2s ease;
+
+        &:hover {
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .job-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 15px;
+
+          h3 {
+            color: #444;
+            font-size: 20px;
+            margin: 0;
+          }
+
+          .budget {
+            font-weight: 600;
+            font-size: 18px;
+            color: #1dbf73;
+            white-space: nowrap;
+            margin-left: 20px;
+          }
+        }
+
+        .description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .job-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .client-info {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                font-size: 14px;
+                
+                span {
+                    color: #777;
+                }
+            }
+
+            .bid-btn {
+                background-color: #1dbf73;
+                color: white;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 16px;
+                font-weight: 500;
+                transition: background-color 0.2s ease;
+
+                &:hover {
+                    background-color: #17a965;
+                }
+            }
+        }
+      }
+
+      .no-jobs {
+        text-align: center;
+        padding: 40px;
+        color: #777;
+      }
+    }
+  }
+}

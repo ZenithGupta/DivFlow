@@ -14,4 +14,11 @@ export { default as Success } from "./success/Success.jsx";
 export { default as PostJob } from "./PostJob/PostJob.jsx";
 export { default as MyJobs } from "./MyJobs/MyJobs.jsx";
 export { default as ViewBids } from "./ViewBids/ViewBids.jsx";
-
+export { default as MyProjects } from "./MyProjects/MyProjects.jsx";
+export { default as BrowseJobs } from "./BrowseJobs/BrowseJobs.jsx";
+export { default as JobDetails } from "./JobDetails/JobDetails.jsx";
+export { default as ProjectDashboard } from "./ProjectDashboard/ProjectDashboard.jsx";
+export { default as CreateRequest } from "./CreateRequest/CreateRequest.jsx";
+export { default as BrowseRequests } from "./BrowseRequests/BrowseRequests.jsx";
+export { default as RequestDetails } from "./RequestDetails/RequestDetails.jsx"; 
+export { default as FreelancerProfile } from "./FreelancerProfile/FreelancerProfile.jsx";

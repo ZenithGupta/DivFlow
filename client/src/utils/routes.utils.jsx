@@ -15,10 +15,17 @@ import {
   Register,
   Pay,
   Success,
-  // ADD THESE
   PostJob,
   MyJobs,
   ViewBids,
+  MyProjects,
+  ProjectDashboard,
+  CreateRequest,
+  BrowseJobs,
+  JobDetails,
+  BrowseRequests,
+  RequestDetails,
+  FreelancerProfile,
 } from "../pages";
 
 import { Navbar, Footer } from "../components";
@@ -41,61 +48,48 @@ const Routes = [
     path: "/",
     element: <Layout />,
     children: [
-      {
-        path: "/",
-        element: <Home />,
-      },
-      {
-        path: "/gigs",
-        element: <Gigs />,
-      },
-      {
-        path: "/mygigs",
-        element: <MyGigs />,
-      },
-      {
-        path: "/orders",
-        element: <Orders />,
-      },
-      {
-        path: "/gig/:id",
-        element: <Gig />,
-      },
-      {
-        path: "/messages",
-        element: <Messages />,
-      },
-      {
-        path: "/message/:id",
-        element: <Message />,
-      },
-      {
-        path: "/add",
-        element: <Add />,
-      },
-      {
-        path: "/pay/:id",
-        element: <Pay />,
-      },
-      {
-        path: "/success",
-        element: <Success />,
-      },
-      // --- FIX: ADDED NEW ROUTES HERE ---
-      {
-        path: "/post-job",
-        element: <PostJob />,
-      },
-      {
-        path: "/my-jobs",
-        element: <MyJobs />,
-      },
-      {
-        path: "/my-jobs/:jobId/bids",
-        element: <ViewBids />,
-      },
+      // General & Gig Routes
+      { path: "/", element: <Home /> },
+      { path: "/gigs", element: <Gigs /> },
+      { path: "/gig/:id", element: <Gig /> },
+      
+      // Order & Payment Routes
+      { path: "/orders", element: <Orders /> },
+      { path: "/pay/:id", element: <Pay /> },
+      { path: "/success", element: <Success /> },
+      
+      // Messaging Routes
+      { path: "/messages", element: <Messages /> },
+      { path: "/message/:id", element: <Message /> },
+
+      // Seller (Freelancer) Specific Routes
+      { path: "/mygigs", element: <MyGigs /> },
+      { path: "/add", element: <Add /> },
+
+      // Client Specific Routes
+      { path: "/post-job", element: <PostJob /> },
+      { path: "/my-jobs", element: <MyJobs /> },
+      { path: "/my-jobs/:jobId/bids", element: <ViewBids /> },
+
+      // Job Marketplace for Freelancers
+      { path: "/jobs", element: <BrowseJobs /> },
+      { path: "/jobs/:jobId", element: <JobDetails /> },
+
+      // Project & Team Management Routes
+      { path: "/my-projects", element: <MyProjects /> },
+      { path: "/projects/:projectId", element: <ProjectDashboard /> },
+      { path: "/projects/:projectId/create-request", element: <CreateRequest /> },
+
+      // Collaboration Request Routes for Freelancers
+      { path: "/requests", element: <BrowseRequests /> },
+      { path: "/requests/:requestId", element: <RequestDetails /> },
+       { // Add this new route for freelancer profiles
+        path: "/users/:id",
+        element: <FreelancerProfile />,
+      },  
     ],
   },
+  // Standalone Authentication Routes
   {
     path: "/register",
     element: <Register />,
@@ -107,4 +101,3 @@ const Routes = [
 ];
 
 export default Routes;
-

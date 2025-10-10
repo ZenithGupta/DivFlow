@@ -1,0 +1,63 @@
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    .task-card {
+        border: 1px solid #e5e5e5;
+        border-radius: 6px;
+        padding: 15px 20px;
+        background-color: #fff;
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+
+            h4 {
+                margin: 0;
+                font-size: 16px;
+                color: #333;
+            }
+
+            .status {
+                font-size: 12px;
+                font-weight: bold;
+                padding: 4px 8px;
+                border-radius: 12px;
+                text-transform: capitalize;
+                
+                &.todo { background-color: #f0f0f0; color: #555; }
+                &.in-progress { background-color: #e6f7ff; color: #1890ff; }
+                &.completed { background-color: #f6ffed; color: #52c41a; }
+            }
+        }
+
+        .task-desc {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .task-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #888;
+
+            .assigned-to {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                img {
+                    width: 24px;
+                    height: 24px;
+                    border-radius: 50%;
+                }
+            }
+        }
+    }
+}

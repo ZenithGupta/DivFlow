@@ -1,3 +1,4 @@
+
 const router = require("express").Router();
 
 const {
@@ -15,7 +16,6 @@ const isAuth = require("../middleware/jwt");
 router.route("/").post(isAuth, addGig).get(getAllGigs);
 router.use("/order", orderRouter);
 router.route("/:id").get(getGig).delete(isAuth, deleteGig);
-router.use("/:id/order", orderRouter);
 router.use("/:id/reviews", reviewRouter);
 
 

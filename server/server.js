@@ -11,6 +11,10 @@ const authRouter = require("./routes/auth.route");
 const userRouter = require("./routes/user.route"); // FIX: Corrected typo from userRotuer
 const gigRouter = require("./routes/gig.route");
 const conversationRouter = require("./routes/conversation.route");
+const freelancingRequestRouter = require("./routes/freelancingRequest.route");
+const projectRouter = require("./routes/project.route");
+const applicationRouter = require("./routes/application.route");
+const projectConversationRouter = require("./routes/projectConversation.route.js");
 
 // --- App Initialization ---
 const app = express();
@@ -38,6 +42,12 @@ app.use("/api/users", userRouter); // Standard REST practice is to use plural "u
 app.use("/api/gigs", gigRouter);
 app.use("/api/conversations", conversationRouter); // Standard REST practice is to use plural "conversations"
 app.use("/api/jobs", jobRouter);
+app.use("/api/freelancing-requests", freelancingRequestRouter);
+app.use("/api/projects", projectRouter);
+app.use("/api/applications", applicationRouter); 
+app.use("/api/project-conversations", projectConversationRouter); 
+
+
 // --- Global Error Handling Middleware ---
 // This should be the last 'app.use()'
 app.use((err, req, res, next) => {
