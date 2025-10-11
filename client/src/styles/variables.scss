@@ -1,0 +1,19 @@
+// Color Variables
+$limoncello: #B9FF66; // A vibrant green/yellow for accents
+$obsidian: #1A1A1A;   // Dark background color
+$white: #FFFFFF;     // Pure white for text, etc.
+$pewter: #6B7280;    // A soft grey for secondary text
+$cloud: #F3F4F6;     // Light grey for borders, subtle backgrounds
+
+// Additional colors for status messages (e.g., success/error)
+$green: #28a745;     // Standard green for success
+$red: #dc3545;       // Standard red for error
+
+// Font Variables (You mentioned Gilroy, but Roboto/Montserrat are used in index.html)
+// Ensure these match the fonts you import in your index.html or main CSS
+$font-primary: 'Montserrat', sans-serif;
+$font-secondary: 'Roboto', sans-serif;
+
+// Other common variables (e.g., breakpoints, border-radius)
+$border-radius-base: 8px;
+$transition-speed: 0.3s;

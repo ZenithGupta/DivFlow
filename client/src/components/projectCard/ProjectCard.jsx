@@ -4,14 +4,14 @@ import "./ProjectCard.scss";
 
 const ProjectCard = ({ item }) => {
   return (
-    <Link to="/" className="link">
+    <Link to={`/project/${item.id}`} className="link">
       <div className="project-card">
-        <img src={item.img} alt="" />
+        <img src={item.img} alt={item.cat} />
         <div className="info">
-          <img src={item.pp} alt="" />
+          <img src={item.pp} alt={item.username} />
           <div className="texts">
             <h2>{item.cat}</h2>
-            <span>{item.username}</span>
+            <span>by {item.username}</span>
           </div>
         </div>
       </div>

@@ -1,4 +1,3 @@
-
 const router = require("express").Router();
 
 const {
@@ -14,8 +13,10 @@ const orderRouter = require("./order.route");
 const isAuth = require("../middleware/jwt");
 
 router.route("/").post(isAuth, addGig).get(getAllGigs);
-router.use("/order", orderRouter);
 router.route("/:id").get(getGig).delete(isAuth, deleteGig);
+
+// FIX: The order router is now correctly nested under the gig ID
+router.use("/:id/order", orderRouter);
 router.use("/:id/reviews", reviewRouter);
 
 

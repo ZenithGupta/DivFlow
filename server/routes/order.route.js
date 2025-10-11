@@ -1,14 +1,13 @@
-const router = require("express").Router({ mergeParams: true });
-
+const router = require("express").Router();
 const {
+  intent,
   getOrders,
-  intentPayment,
-  completeOrder
+  confirmOrder, // You'll need this function
 } = require("../controllers/order.controller");
-const isAuth = require("../middleware/jwt.js");
+const isAuth = require("../middleware/jwt");
 
+router.post("/create-payment-intent", isAuth, intent);
 router.get("/", isAuth, getOrders);
-router.patch("/:payment_intent",completeOrder)
-router.post("/stripe", isAuth, intentPayment);
+router.patch("/:paymentIntentId", isAuth, confirmOrder); // New route to confirm order
 
 module.exports = router;

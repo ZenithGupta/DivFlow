@@ -26,6 +26,7 @@ import {
   BrowseRequests,
   RequestDetails,
   FreelancerProfile,
+  
 } from "../pages";
 
 import { Navbar, Footer } from "../components";
@@ -87,6 +88,7 @@ const Routes = [
         path: "/users/:id",
         element: <FreelancerProfile />,
       },  
+      
     ],
   },
   // Standalone Authentication Routes

@@ -10,6 +10,8 @@ const jobRouter = require("./routes/job.route");
 const authRouter = require("./routes/auth.route");
 const userRouter = require("./routes/user.route"); // FIX: Corrected typo from userRotuer
 const gigRouter = require("./routes/gig.route");
+const orderRoute = require("./routes/order.route"); 
+
 const conversationRouter = require("./routes/conversation.route");
 const freelancingRequestRouter = require("./routes/freelancingRequest.route");
 const projectRouter = require("./routes/project.route");
@@ -40,6 +42,7 @@ app.use(cookieParser()); // To parse cookies
 app.use("/api/auth", authRouter);
 app.use("/api/users", userRouter); // Standard REST practice is to use plural "users"
 app.use("/api/gigs", gigRouter);
+app.use("/api/orders", orderRoute);
 app.use("/api/conversations", conversationRouter); // Standard REST practice is to use plural "conversations"
 app.use("/api/jobs", jobRouter);
 app.use("/api/freelancing-requests", freelancingRequestRouter);

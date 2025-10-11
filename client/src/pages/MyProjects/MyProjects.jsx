@@ -23,7 +23,7 @@ const MyProjects = () => {
                 </div>
                 <div className="project-list">
                     {projects.length === 0 ? (
-                        <p>You don't have any active projects yet.</p>
+                        <p className="no-projects-message">You don't have any active projects yet.</p>
                     ) : (
                         <table>
                             <thead>

@@ -11,7 +11,6 @@ const Messages = () => {
   const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
   const mutation = useMutation({
-    // FIX: Changed "conversation" to "conversations"
     mutationFn: ({ id }) => request.patch(`/conversations/${id}`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["conversations"] });
@@ -20,12 +19,11 @@ const Messages = () => {
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["conversations"],
-    // FIX: Changed "conversation" to "conversations"
     queryFn: () => request.get("http://localhost:8080/api/conversations").then((res) => res.data.data),
   });
 
-  if (isLoading) return <div>Loading...</div>;
-  if (isError) return <div>Error</div>;
+  if (isLoading) return <div className="loading">Loading conversations...</div>;
+  if (isError) return <div className="error">Error loading conversations.</div>;
 
   const handleRead = (id) => {
     mutation.mutate({ id });
@@ -35,65 +33,49 @@ const Messages = () => {
     <div className="messages">
       <div className="container">
         <div className="title">
-          <h1>Messages</h1>
+          <h1>Your Conversations</h1>
         </div>
-        <table>
-          <tbody>
-            <tr>
-              <th>{currentUser.isSeller ? "Buyer" : "Seller"}</th>
-              <th>Last Message</th>
-              <th>Date</th>
-              <th>Action</th>
-            </tr>
+        <div className="message-list">
             {data && data.length > 0 ? (
               data.map((conversation) => (
-                <tr
-                  className={
+                <div
+                  className={`message-card ${
                     (currentUser.isSeller && !conversation.readBySeller) ||
                     (!currentUser.isSeller && !conversation.readByBuyer)
                       ? `active`
                       : ``
-                  }
+                  }`}
                   key={conversation.id}
                 >
-                  <td>
+                  <div className="user-info">
                     {currentUser.isSeller
                       ? conversation.buyerId.username
                       : conversation.sellerId.username}
-                  </td>
-
-                  <td>
+                  </div>
+                  <div className="last-message">
                     <Link to={`/message/${conversation.id}`} className="link">
                       {conversation.lastMessage?.substring(0, 100)}...
                     </Link>
-                  </td>
-                  <td>{moment(conversation.updatedAt).fromNow()}</td>
-                  <td>
+                  </div>
+                  <div className="date">{moment(conversation.updatedAt).fromNow()}</div>
+                  <div className="action">
                     {(currentUser.isSeller && !conversation.readBySeller) ||
                     (!currentUser.isSeller && !conversation.readByBuyer) ? (
                       <button onClick={() => handleRead(conversation.id)}>
-                        Mark as read
+                        Mark as Read
                       </button>
                     ) : (
                       <Link to={`/message/${conversation.id}`} className="link">
-                        <button>View</button>
+                        <button className="view-btn">View</button>
                       </Link>
                     )}
-                  </td>
-                </tr>
+                  </div>
+                </div>
               ))
             ) : (
-              <tr>
-                <td
-                  colSpan="4"
-                  style={{ textAlign: "center", padding: "20px" }}
-                >
-                  No messages found.
-                </td>
-              </tr>
+              <p>No messages found.</p>
             )}
-          </tbody>
-        </table>
+        </div>
       </div>
     </div>
   );

@@ -1,21 +1,25 @@
+@import "../../styles/variables";
+
 .post-job {
   display: flex;
   justify-content: center;
   padding: 50px 0;
-  background-color: #f7f7f7;
+  min-height: calc(100vh - 160px);
 
-  .container {
+  .form-container {
     width: 100%;
     max-width: 700px;
     padding: 40px;
-    background-color: #fff;
+    background-color: lighten($obsidian, 5%);
+    border: 1px solid lighten($obsidian, 10%);
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     
     h1 {
       text-align: center;
-      color: #333;
+      color: $white;
       margin-bottom: 30px;
+      font-weight: 700;
     }
 
     form {
@@ -29,15 +33,23 @@
         gap: 8px;
 
         label {
-          color: #555;
+          color: $pewter;
           font-weight: 500;
         }
 
         input, textarea {
           padding: 12px;
-          border: 1px solid #ccc;
+          border: 1px solid $pewter;
+          background-color: lighten($obsidian, 10%);
           border-radius: 4px;
-          font-size: 16px;
+          font-size: 1rem;
+          color: $white;
+          outline: none;
+          transition: border-color 0.3s ease;
+
+          &:focus {
+            border-color: $limoncello;
+          }
         }
 
         textarea {
@@ -48,20 +60,23 @@
 
       button {
         padding: 15px;
-        background-color: #1dbf73;
-        color: white;
+        background-color: $limoncello;
+        color: $obsidian;
+        font-weight: 700;
         border: none;
         border-radius: 5px;
-        font-size: 18px;
+        font-size: 1rem;
         cursor: pointer;
         transition: background-color 0.3s ease;
 
         &:hover {
-          background-color: #19a463;
+          background-color: darken($limoncello, 10%);
         }
 
         &:disabled {
-          background-color: #ccc;
+          background-color: $pewter;
+          color: lighten($obsidian, 20%);
+          cursor: not-allowed;
         }
       }
     }

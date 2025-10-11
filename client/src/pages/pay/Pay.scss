@@ -1,5 +1,51 @@
-.pay{
-    display: flex;
-    justify-content: center;
-    align-items: center;
+@import "../../styles/variables";
+
+.pay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 160px); // Adjust based on navbar/footer height
+  background-color: $obsidian;
+  padding: 40px 20px;
+
+  .pay-container {
+    background-color: lighten($obsidian, 5%); // Slightly lighter than overall background
+    border-radius: $border-radius-base * 1.5; // Slightly more rounded corners for the card
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4); // More pronounced shadow for depth
+    padding: 40px;
+    width: 100%;
+    max-width: 480px; // Slightly narrower for a more compact card feel
+    color: $white;
+    font-family: $font-primary; // Use defined primary font
+
+    .payment-header {
+      text-align: center;
+      margin-bottom: 30px;
+
+      h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: $white;
+        line-height: 1.2;
+      }
+
+      p {
+        font-size: 1rem;
+        color: $pewter;
+        line-height: 1.5;
+      }
+    }
+  }
+
+  @media (max-width: 600px) {
+    .pay-container {
+      padding: 30px 20px;
+      max-width: 90%; // Allow it to be more fluid on smaller screens
+    }
+
+    .payment-header h2 {
+      font-size: 1.5rem;
+    }
+  }
 }

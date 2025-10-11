@@ -14,8 +14,6 @@ const BrowseJobs = () => {
     if (isLoading) return <div className="loading">Finding open jobs...</div>;
     if (isError) return <div className="error">Could not load jobs. Please try again later.</div>;
 
-    // --- SOLUTION ---
-    // Filter out any jobs that might have a missing client before rendering
     const validJobs = jobs.filter(job => job.clientId);
 
     return (
@@ -29,7 +27,6 @@ const BrowseJobs = () => {
                     {validJobs.length === 0 ? (
                         <p className="no-jobs">There are currently no open jobs. Check back soon!</p>
                     ) : (
-                        // Map over the filtered list of valid jobs
                         validJobs.map(job => (
                             <div className="job-card" key={job._id}>
                                 <div className="job-header">
@@ -39,7 +36,6 @@ const BrowseJobs = () => {
                                 <p className="description">{job.desc.substring(0, 200)}...</p>
                                 <div className="job-footer">
                                     <div className="client-info">
-                                        {/* Safely access the username */}
                                         <span>by {job.clientId?.username || 'Unknown Client'}</span>
                                         <span className="posted-date">Posted {moment(job.createdAt).fromNow()}</span>
                                     </div>

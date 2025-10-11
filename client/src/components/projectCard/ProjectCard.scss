@@ -1,10 +1,19 @@
+@import "../../styles/variables";
+
 .project-card {
   width: 270px;
   height: 270px;
   border-radius: 5px;
   overflow: hidden;
   cursor: pointer;
-  border: 1px solid rgb(225, 225, 225);
+  background-color: lighten($obsidian, 5%);
+  border: 1px solid lighten($obsidian, 10%);
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: lighten($obsidian, 10%);
+    border-color: $limoncello;
+  }
 
   img {
     width: 100%;
@@ -29,11 +38,13 @@
       h2 {
         font-size: 14px;
         font-weight: 500;
+        color: $white;
       }
 
       span {
         font-size: 14px;
         font-weight: 300;
+        color: $pewter;
       }
     }
   }

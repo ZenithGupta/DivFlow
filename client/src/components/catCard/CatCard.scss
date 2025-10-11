@@ -1,32 +1,55 @@
+@import "../../styles/variables";
+
 .cat-card {
   width: 230px;
   height: 344px;
-  color: white;
-  background-color: black;
+  color: $white;
   border-radius: 5px;
   cursor: pointer;
   position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+    .title {
+      color: $limoncello;
+    }
+  }
 
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.5;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    z-index: 1;
   }
 
   .desc {
     font-weight: 400;
     font-size: 15px;
     position: absolute;
-    top: 15px;
+    bottom: 40px;
     left: 15px;
+    z-index: 2;
   }
 
   .title {
-    font-weight: 500;
+    font-weight: 700;
     font-size: 24px;
     position: absolute;
-    top: 40px;
+    bottom: 15px;
     left: 15px;
+    z-index: 2;
+    transition: color 0.3s ease;
   }
 }

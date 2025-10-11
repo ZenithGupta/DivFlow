@@ -8,13 +8,11 @@ import './BrowseRequests.scss';
 const BrowseRequests = () => {
     const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
-    // Query 1: Fetch all open requests
     const { data: requests, isLoading: isLoadingRequests, isError } = useQuery({
         queryKey: ['openRequests'],
         queryFn: () => request.get('/freelancing-requests').then(res => res.data),
     });
 
-    // Query 2: Fetch the current user's applications
     const { data: myApplications, isLoading: isLoadingApps } = useQuery({
         queryKey: ['myApplications'],
         queryFn: () => request.get('/applications/my-applications').then(res => res.data),
@@ -24,19 +22,13 @@ const BrowseRequests = () => {
     if (isLoadingRequests || isLoadingApps) return <div className="loading">Finding collaboration opportunities...</div>;
     if (isError) return <div className="error">Could not load requests. Please try again later.</div>;
 
-    // --- SOLUTION ---
-    // Create a Set of request IDs that the user has already applied to
     const appliedRequestIds = new Set(myApplications?.map(app => app.freelancingRequestId));
 
-    // Filter out invalid requests first, then apply user-specific logic
     const filteredRequests = requests
-        // 1. Ensure leadFreelancerId is not null to prevent crashes
         .filter(req => req.leadFreelancerId) 
-        // 2. Filter out requests made by the current user OR requests they have already applied to
         .filter(req => 
             req.leadFreelancerId._id !== currentUser._id && !appliedRequestIds.has(req._id)
         );
-    // --- END SOLUTION ---
 
     return (
         <div className="browse-requests">

@@ -1,6 +1,9 @@
+@import "../../styles/variables";
+
 .gig {
   display: flex;
   justify-content: center;
+  padding: 50px 0;
 
   .container {
     width: 1200px;
@@ -18,7 +21,11 @@
         font-weight: 300;
         text-transform: uppercase;
         font-size: 13px;
-        color: #555;
+        color: $pewter;
+      }
+
+      h1 {
+        font-weight: 700;
       }
 
       .user {
@@ -65,13 +72,14 @@
       }
 
       h2 {
-        font-weight: 400;
+        font-weight: 500;
+        color: $white;
       }
 
       p {
         font-weight: 300;
         line-height: 25px;
-        color: #555;
+        color: $pewter;
       }
 
       .seller {
@@ -97,34 +105,26 @@
             flex-direction: column;
             gap: 10px;
 
-            .stars {
-              display: flex;
-              align-items: center;
-              gap: 5px;
-
-              img {
-                height: 14px;
-                width: 14px;
-              }
-
-              span {
-                font-size: 14px;
-                font-weight: bold;
-                color: #ffc108;
-              }
-            }
-
             button {
-              background-color: white;
+              background-color: transparent;
               border-radius: 5px;
-              border: 1px solid gray;
+              border: 1px solid $white;
+              color: $white;
               padding: 10px;
+              cursor: pointer;
+
+              &:hover {
+                background-color: $limoncello;
+                color: $obsidian;
+                border-color: $limoncello;
+              }
             }
           }
         }
 
         .box {
-          border: 1px solid lightgray;
+          border: 1px solid lighten($obsidian, 10%);
+          background-color: lighten($obsidian, 5%);
           border-radius: 5px;
           padding: 20px;
           margin-top: 20px;
@@ -143,51 +143,49 @@
 
               .title {
                 font-weight: 300;
+                color: $pewter;
+              }
+              .desc {
+                font-weight: 500;
               }
             }
           }
 
           hr {
             height: 0;
-            border: 0.5px solid lightgray;
+            border: 0.5px solid lighten($obsidian, 10%);
             margin-bottom: 20px;
           }
         }
       }
-
-      
     }
 
     .right {
       flex: 1;
-      border: 1px solid lightgray;
+      border: 1px solid lighten($obsidian, 10%);
+      background-color: lighten($obsidian, 5%);
       padding: 20px;
       border-radius: 5px;
       display: flex;
       flex-direction: column;
       gap: 20px;
-      height: max-content;
-      max-height: 600px;
       position: sticky;
       top: 100px;
+      max-height: 500px;
 
       .price {
         display: flex;
         align-items: center;
         justify-content: space-between;
-
-        h2 {
-          font-weight: 300;
-        }
-
-        h3 {
+        h2, h3 {
           font-weight: 500;
         }
       }
 
       p {
-        color: gray;
+        color: $pewter;
         margin: 10px 0px;
+        font-weight: 300;
       }
 
       .details {
@@ -209,33 +207,31 @@
 
       .features {
         display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-        padding: 20px 0;
-        justify-content: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 0;
         .item {
           display: flex;
           align-items: center;
-          margin: 10px;
+          gap: 10px;
           font-weight: 300;
-          color: gray;
-          margin-bottom: 5px;
+          color: $pewter;
 
           img {
             width: 14px;
-            margin-right: 10px;
           }
         }
       }
 
       button {
-        background-color: #1dbf73;
+        background-color: $limoncello;
         padding: 10px;
-        color: white;
-        font-weight: 500;
+        color: $obsidian;
+        font-weight: 600;
         border: none;
         font-size: 18px;
         cursor: pointer;
+        border-radius: 5px;
       }
     }
   }

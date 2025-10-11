@@ -7,7 +7,6 @@ import request from "../../utils/request.utils";
 import { CheckoutForm } from "../../components";
 import "./Pay.scss";
 
-// Load your Stripe public key from environment variables in a real app
 const stripePromise = loadStripe(
   "pk_test_51S2cBTQv1PFJIAhMDKJXPuQA7S2TAVM69eyWOJW6cV3LrtNhmqsdSsoc0uBGbEPI8ykVmSFx5Uzqt3XXSEklAF5w00rtd7eF9G"
 );
@@ -41,7 +40,16 @@ const Pay = () => {
   }, [id]);
 
   const appearance = {
-    theme: "stripe",
+    theme: 'night',
+    variables: {
+      colorPrimary: '#B9FF66',
+      colorBackground: '#2B2B2B',
+      colorText: '#FFFFFF',
+      colorDanger: '#df1b41',
+      fontFamily: 'Gilroy, ideal-sans-serif, system-ui, sans-serif',
+      spacingUnit: '2px',
+      borderRadius: '4px',
+    }
   };
   
   const options = {
@@ -59,12 +67,6 @@ const Pay = () => {
         </div>
       )}
 
-      {/* This is the key fix:
-        1. We only render <Elements> when clientSecret is available.
-        2. We pass clientSecret as the `key`. This tells React to create a brand new 
-           Elements component instance when the secret changes from "" to the real value,
-           avoiding the "mutable property" error.
-      */}
       {clientSecret && (
         <Elements options={options} stripe={stripePromise} key={clientSecret}>
           <CheckoutForm />

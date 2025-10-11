@@ -1,19 +1,30 @@
-.trusted-by{
-    background-color: #fafafa;
-    height: 100px;
+@import "../../styles/variables";
+
+.trusted-by {
+  background-color: darken($obsidian, 2%); // A slightly darker shade for subtle separation
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid lighten($obsidian, 10%);
+  border-bottom: 1px solid lighten($obsidian, 10%);
+
+  .container {
+    width: 760px;
     display: flex;
+    align-items: center;
     justify-content: center;
-    .container{
-        width: 760px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 20px;
-        color: lightgray;
-        font-weight: 500;
-        img{
-            height: 50px;
-            object-fit: contain;
-        }
+    gap: 20px;
+    
+    span {
+      color: $pewter;
+      font-weight: 500;
     }
+
+    img {
+      height: 50px;
+      object-fit: contain;
+      filter: grayscale(1) brightness(1.5); // Makes logos blend in better with the dark theme
+      opacity: 0.6;
+    }
+  }
 }

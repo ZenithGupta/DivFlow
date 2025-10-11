@@ -1,8 +1,10 @@
+@import "../../styles/variables";
+
 .my-jobs {
   display: flex;
   justify-content: center;
   padding: 50px 0;
-  min-height: calc(100vh - 200px);
+  min-height: calc(100vh - 160px);
 
   .container {
     width: 100%;
@@ -15,17 +17,24 @@
       margin-bottom: 30px;
 
       h1 {
-        color: #333;
+        color: $white;
+        font-weight: 700;
       }
 
       button {
-        background-color: #1dbf73;
-        color: white;
+        background-color: $limoncello;
+        color: $obsidian;
         border: none;
         padding: 10px 20px;
         border-radius: 5px;
         cursor: pointer;
-        font-size: 16px;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+
+        &:hover {
+          background-color: darken($limoncello, 10%);
+        }
       }
     }
 
@@ -39,21 +48,25 @@
         justify-content: space-between;
         align-items: center;
         padding: 20px;
-        background-color: #fff;
-        border: 1px solid #e5e5e5;
-        border-radius: 5px;
+        background-color: lighten($obsidian, 5%);
+        border: 1px solid lighten($obsidian, 10%);
+        border-radius: 8px;
 
         .job-info {
           h3 {
             margin-bottom: 5px;
-            color: #444;
+            color: $white;
+            font-weight: 500;
           }
           .status {
             font-size: 14px;
-            color: #777;
+            color: $pewter;
             span {
               text-transform: capitalize;
-              font-weight: 500;
+              font-weight: 700;
+
+              &.status-open { color: #52c41a; }
+              &.status-awarded { color: #1890ff; }
             }
           }
         }
@@ -64,27 +77,36 @@
           gap: 20px;
 
           p {
-            color: #555;
+            color: $pewter;
+            strong {
+              color: $white;
+            }
           }
 
           .view-bids {
-            background-color: #007bff;
-            color: white;
-            border: none;
+            background-color: transparent;
+            color: $white;
+            border: 1px solid $pewter;
             padding: 8px 16px;
             border-radius: 5px;
             cursor: pointer;
+            transition: all 0.3s ease;
+            
+            &:hover {
+                background-color: $limoncello;
+                color: $obsidian;
+                border-color: $limoncello;
+            }
           }
         }
       }
     }
-  }
 
-  .loading,
-  .error {
-    text-align: center;
-    font-size: 18px;
-    color: #555;
-    padding-top: 50px;
+    .no-jobs-message, .loading, .error {
+      text-align: center;
+      font-size: 1.1rem;
+      color: $pewter;
+      padding-top: 50px;
+    }
   }
 }

@@ -1,7 +1,8 @@
+@import "../../styles/variables";
+
 .project-dashboard {
   padding: 50px 20px;
-  background-color: #f7f7f7;
-  min-height: calc(100vh - 120px);
+  min-height: calc(100vh - 160px);
 
   .container {
     max-width: 1400px;
@@ -9,16 +10,16 @@
   }
 
   .project-header {
-    background-color: #fff;
-    padding: 20px 30px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    border: 1px solid #e5e5e5;
+    margin-bottom: 30px;
 
-    h1 { margin: 0; color: #333; }
+    h1 { 
+      margin: 0; 
+      color: $white; 
+      font-weight: 700;
+    }
     .project-status {
       margin-top: 5px;
-      color: #777;
+      color: $pewter;
       span {
         text-transform: capitalize;
         font-weight: 500;
@@ -32,30 +33,36 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 15px;
-    h2 { color: #444; margin: 0;}
+    h2 { 
+      color: $white; 
+      margin: 0;
+      font-weight: 500;
+    }
   }
 
   .action-btn {
-    background-color: #007bff;
-    color: white;
+    background-color: $limoncello;
+    color: $obsidian;
     border: none;
     padding: 8px 16px;
     border-radius: 5px;
     cursor: pointer;
-    font-size: 14px;
-    font-weight: 500;
-    &:hover { background-color: #0069d9; }
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 10px;
+
+    &:hover { 
+      background-color: darken($limoncello, 10%); 
+    }
   }
 
   .panel-card {
-    background-color: #fff;
+    background-color: lighten($obsidian, 5%);
     padding: 20px;
+    margin-top: 10px;
     border-radius: 8px;
-    border: 1px solid #e5e5e5;
+    border: 1px solid lighten($obsidian, 10%);
     margin-bottom: 20px;
-    &.full-width-card {
-        padding: 10px;
-    }
   }
 
   .collaboration-zone {
@@ -64,45 +71,53 @@
     grid-template-columns: 1fr 1fr;
     gap: 30px;
 
-    h2 { margin-top: 0; }
+    h2 { 
+      font-weight: 500;
+    }
 
     .chat-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
     .chat-list-item {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px;
-        border-radius: 5px;
-        cursor: pointer;
-        transition: background-color 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
 
-        &:hover { background-color: #f0f0f0; }
-        &.active { background-color: #e6f7ff; }
+      &:hover { 
+        background-color: lighten($obsidian, 10%); 
+      }
+      &.active { 
+        background-color: lighten($obsidian, 15%); 
+      }
 
-        img {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-        span { font-weight: 500; }
+      img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      span { 
+        font-weight: 500;
+        color: $white;
+      }
     }
   }
 
-  // Styles for recruitment section
   .recruitment-panel {
     .panel-card p .status {
-        text-transform: capitalize;
-        font-weight: 500;
-        &.open { color: #52c41a; }
-        &.closed { color: #f5222d; }
+      text-transform: capitalize;
+      font-weight: 500;
+      &.open { color: #52c41a; }
+      &.closed { color: #f5222d; }
     }
   }
 }

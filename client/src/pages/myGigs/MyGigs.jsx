@@ -7,6 +7,8 @@ import request from "../../utils/request.utils";
 
 const MyGigs = () => {
   const queryClient = useQueryClient();
+  const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
   const mutation = useMutation({
     mutationFn: (id) =>
       request.delete(`/gigs/${id}`).then((res) => res.data.data),
@@ -20,7 +22,7 @@ const MyGigs = () => {
         .get(`http://localhost:8080/api/gigs?userId=${currentUser._id}`)
         .then((res) => res.data.data),
   });
-  const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
 
   if (isLoading) return <div>Loading...</div>;
   if (isError) return <div>Error</div>;
@@ -33,47 +35,38 @@ const MyGigs = () => {
     <div className="my-gigs">
       <div className="container">
         <div className="title">
-          <h1>Gigs</h1>
+          <h1>My Gigs</h1>
           <Link to="/add">
-            <button>Add new Gig</button>
+            <button>Add New Gig</button>
           </Link>
         </div>
-        <table>
-          <tbody>
-            <tr>
-              <th>Image</th>
-              <th>Title</th>
-              <th>Price</th>
-              <th>Sales</th>
-              <th>Action</th>
-            </tr>
-            {data && data.length ? (
-              data.map((gig) => (
-                <tr key={gig._id}>
-                  <td>
-                    <img className="image" src={gig.cover} alt="" />
-                  </td>
-                  <td>{gig.title}</td>
-                  <td>
-                    {gig.price}
-                    <sup>99</sup>
-                  </td>
-                  <td>{gig.sales}</td>
-                  <td>
-                    <img
-                      className="delete"
-                      src="./img/delete.png"
-                      alt=""
-                      onClick={() => handleDelete(gig._id)}
-                    />
-                  </td>
-                </tr>
-              ))
-            ) : (
-              <div>No gigs</div>
-            )}
-          </tbody>
-        </table>
+        <div className="gigs-list">
+          {data && data.length > 0 ? (
+            data.map((gig) => (
+              <div className="gig-card" key={gig._id}>
+                <img className="cover-image" src={gig.cover} alt={gig.title} />
+                <div className="gig-info">
+                  <h3>{gig.title}</h3>
+                  <div className="stats">
+                    <div className="stat-item">
+                      <span>Price</span>
+                      <strong>${gig.price}</strong>
+                    </div>
+                    <div className="stat-item">
+                      <span>Sales</span>
+                      <strong>{gig.sales}</strong>
+                    </div>
+                  </div>
+                  <button className="delete-btn" onClick={() => handleDelete(gig._id)}>
+                    Delete
+                  </button>
+                </div>
+              </div>
+            ))
+          ) : (
+            <p>You haven't created any gigs yet.</p>
+          )}
+        </div>
       </div>
     </div>
   );

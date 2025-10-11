@@ -1,48 +1,46 @@
+@import "../../styles/variables";
+
 .register-choice {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: calc(100vh - 120px); // Adjust based on navbar/footer height
+  min-height: calc(100vh - 160px);
   text-align: center;
-  background-color: #f7f7f7;
 
   .container {
     padding: 50px;
     border-radius: 8px;
-    background-color: #fff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background-color: lighten($obsidian, 5%);
+    border: 1px solid lighten($obsidian, 10%);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     width: 100%;
     max-width: 700px;
 
     h1 {
-      color: #333;
+      color: $white;
       margin-bottom: 40px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .options {
       display: flex;
-      flex-direction: row; // Changed from column
-      gap: 30px; // Increased gap for visual separation
+      flex-direction: column;
+      gap: 20px;
 
       button {
-        flex: 1; // Make buttons take equal space
-        padding: 40px 20px; // Increased padding for a card-like feel
-        border: 2px solid #ddd;
-        border-radius: 8px; // More rounded corners
-        background-color: #fff;
-        color: #333;
-        font-size: 18px;
+        padding: 25px;
+        border: 1px solid $pewter;
+        border-radius: 8px;
+        background-color: lighten($obsidian, 10%);
+        color: $white;
+        font-size: 1.1rem;
         font-weight: 500;
         cursor: pointer;
         transition: all 0.3s ease;
-        text-align: center;
 
         &:hover {
-          border-color: #1dbf73;
-          color: #1dbf73;
-          transform: translateY(-5px);
-          box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+          border-color: $limoncello;
+          color: $limoncello;
         }
       }
     }
@@ -54,27 +52,31 @@
   justify-content: center;
   padding: 50px 0;
 
-  form {
+  .form-container {
     width: 100%;
     max-width: 600px;
     padding: 40px;
-    background-color: #fff;
+    background-color: lighten($obsidian, 5%);
+    border: 1px solid lighten($obsidian, 10%);
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  form {
     display: flex;
     flex-direction: column;
     gap: 25px;
 
     h1,
     h2 {
-      color: #444;
-      font-weight: 500;
+      color: $white;
+      font-weight: 700;
       text-align: center;
     }
 
     hr {
       border: 0;
-      border-top: 1px solid #eee;
+      border-top: 1px solid lighten($obsidian, 15%);
       margin: 10px 0;
     }
 
@@ -85,19 +87,23 @@
     }
 
     label {
-      color: #666;
-      font-size: 16px;
+      color: $pewter;
+      font-size: 1rem;
     }
 
     input,
     textarea {
       padding: 12px;
-      border: 1px solid #ccc;
+      border: 1px solid $pewter;
+      background-color: lighten($obsidian, 10%);
       border-radius: 4px;
-      font-size: 16px;
+      font-size: 1rem;
+      color: $white;
+      outline: none;
+      transition: border-color 0.3s ease;
+
       &:focus {
-        outline: none;
-        border-color: #1dbf73;
+        border-color: $limoncello;
       }
     }
 
@@ -109,19 +115,19 @@
     button {
       border: none;
       padding: 15px;
-      color: white;
-      font-weight: 500;
-      font-size: 18px;
-      background-color: #1dbf73;
+      color: $obsidian;
+      font-weight: 700;
+      font-size: 1rem;
+      background-color: $limoncello;
       cursor: pointer;
       border-radius: 5px;
       transition: background-color 0.3s ease;
 
       &:hover {
-        background-color: #19a463;
+        background-color: darken($limoncello, 10%);
       }
       &:disabled {
-        background-color: #ccc;
+        background-color: $pewter;
         cursor: not-allowed;
       }
     }
@@ -129,12 +135,12 @@
     .login-link {
       text-align: center;
       margin-top: 10px;
-      color: #555;
+      color: $pewter;
 
-      a {
+      .link {
         margin-left: 5px;
         text-decoration: none;
-        color: #1dbf73;
+        color: $limoncello;
         font-weight: 500;
 
         &:hover {

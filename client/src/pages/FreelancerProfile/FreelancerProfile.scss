@@ -1,8 +1,10 @@
+@import "../../styles/variables";
+
 .freelancer-profile {
     display: flex;
     justify-content: center;
     padding: 50px 20px;
-    background-color: #f7f7f7;
+    min-height: calc(100vh - 160px);
 
     .container {
         width: 100%;
@@ -14,13 +16,15 @@
 
     .profile-sidebar {
         .profile-card {
-            background: #fff;
-            border: 1px solid #e5e5e5;
+            background: lighten($obsidian, 5%);
+            border: 1px solid lighten($obsidian, 10%);
             border-radius: 8px;
             padding: 30px;
             display: flex;
             flex-direction: column;
             align-items: center;
+            position: sticky;
+            top: 100px;
 
             .profile-pic {
                 width: 150px;
@@ -28,10 +32,12 @@
                 border-radius: 50%;
                 object-fit: cover;
                 margin-bottom: 20px;
+                border: 3px solid $limoncello;
             }
 
             h2 {
                 margin: 0;
+                color: $white;
             }
 
             .rating {
@@ -41,25 +47,31 @@
                 margin-top: 10px;
 
                 img { width: 18px; height: 18px; }
-                strong { font-size: 16px; color: #ffc108; }
-                span { color: #777; }
+                strong { font-size: 1rem; color: #ffc108; }
+                span { color: $pewter; }
             }
 
             button {
                 margin-top: 20px;
                 width: 100%;
                 padding: 12px;
-                background-color: #fff;
-                color: #1dbf73;
-                border: 1px solid #1dbf73;
+                background-color: $limoncello;
+                color: $obsidian;
+                border: 1px solid $limoncello;
                 border-radius: 5px;
-                font-weight: 600;
+                font-weight: 700;
+                font-size: 1rem;
                 cursor: pointer;
+                transition: background-color 0.3s ease;
+                
+                &:hover {
+                    background-color: darken($limoncello, 10%);
+                }
             }
 
             .profile-info {
                 margin-top: 20px;
-                border-top: 1px solid #e5e5e5;
+                border-top: 1px solid lighten($obsidian, 15%);
                 padding-top: 20px;
                 width: 100%;
                 display: flex;
@@ -69,7 +81,8 @@
                 .info-item {
                     display: flex;
                     justify-content: space-between;
-                    span { color: #777; }
+                    span { color: $pewter; }
+                    strong { color: $white; }
                 }
             }
         }
@@ -81,21 +94,23 @@
         gap: 30px;
 
         h3 {
-            border-bottom: 1px solid #e5e5e5;
+            border-bottom: 1px solid lighten($obsidian, 15%);
             padding-bottom: 10px;
             margin-bottom: 20px;
+            color: $white;
+            font-weight: 500;
         }
 
         .about-section, .gigs-section, .reviews-section {
-            background: #fff;
-            border: 1px solid #e5e5e5;
+            background: lighten($obsidian, 5%);
+            border: 1px solid lighten($obsidian, 10%);
             border-radius: 8px;
             padding: 30px;
         }
 
         .gigs-list {
-            display: flex;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
             gap: 20px;
         }
     }

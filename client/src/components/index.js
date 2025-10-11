@@ -16,3 +16,5 @@ export { default as CreateTaskModal } from "./CreateTaskModal/CreateTaskModal.js
 export { default as TaskCard } from "./TaskCard/TaskCard.jsx"; 
 export { default as TaskBoard } from "./TaskBoard/TaskBoard.jsx"; 
 export {default as GigCard} from "./gigCard/GigCard.jsx"
+export { default as Subscription } from "./subscription/Subscription.jsx"; 
+

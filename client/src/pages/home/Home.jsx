@@ -4,10 +4,12 @@ import "./Home.scss";
 import {
   TrustedBy,
   Featured,
+  
   Slide,
   CatCard,
   Features,
   ProjectCard,
+  Subscription,
 } from "../../components";
 import { cards, projects } from "../../data";
 
@@ -15,6 +17,7 @@ const Home = () => {
   return (
     <div className="home">
       <Featured />
+      <Subscription /> 
       <TrustedBy />
       <Slide slidesToShow={5} arrowsScroll={5}>
         {cards.map((card) => (

@@ -1,19 +1,21 @@
+@import "../../styles/variables";
+
 .project-chat {
     display: flex;
     flex-direction: column;
     height: 70vh;
-    background-color: #fff;
-    border: 1px solid #e5e5e5;
+    background-color: lighten($obsidian, 5%);
+    border: 1px solid lighten($obsidian, 10%);
     border-radius: 8px;
     overflow: hidden;
 
     .chat-header {
         padding: 15px 20px;
-        border-bottom: 1px solid #e5e5e5;
-        background-color: #f9f9f9;
+        border-bottom: 1px solid lighten($obsidian, 10%);
         h3 {
             margin: 0;
-            font-size: 18px;
+            font-size: 1.1rem;
+            font-weight: 500;
         }
     }
 
@@ -41,13 +43,13 @@
                 p {
                     margin: 0;
                     padding: 12px 16px;
-                    background-color: #f1f0f0;
+                    background-color: lighten($obsidian, 15%);
                     border-radius: 18px;
                     line-height: 1.5;
                 }
                 span {
-                    font-size: 12px;
-                    color: #999;
+                    font-size: 0.75rem;
+                    color: $pewter;
                     padding: 0 5px;
                 }
             }
@@ -62,8 +64,8 @@
                     align-items: flex-end;
                     
                     p {
-                        background-color: #1dbf73;
-                        color: white;
+                        background-color: $limoncello;
+                        color: $obsidian;
                     }
                 }
             }
@@ -73,7 +75,7 @@
     .message-input {
         display: flex;
         padding: 10px;
-        border-top: 1px solid #e5e5e5;
+        border-top: 1px solid lighten($obsidian, 10%);
         gap: 10px;
 
         textarea {
@@ -81,19 +83,20 @@
             border-radius: 20px;
             padding: 10px 15px;
             resize: none;
-            border: 1px solid #ccc;
-            font-size: 16px;
-            height: 40px; // will auto-grow
-            max-height: 100px;
+            border: 1px solid $pewter;
+            background-color: lighten($obsidian, 10%);
+            color: $white;
+            font-size: 1rem;
+            outline: none;
         }
         button {
-            background-color: #1dbf73;
-            color: white;
+            background-color: $limoncello;
+            color: $obsidian;
             border: none;
             border-radius: 20px;
             padding: 0 20px;
             cursor: pointer;
-            font-weight: 500;
+            font-weight: 600;
         }
     }
 }

@@ -32,7 +32,7 @@ const PostJob = () => {
 
   return (
     <div className="post-job">
-      <div className="container">
+      <div className="form-container">
         <h1>Post a New Job</h1>
         <form onSubmit={handleSubmit}>
           <div className="form-group">

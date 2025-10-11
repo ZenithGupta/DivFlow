@@ -1,58 +1,54 @@
+@import "../../styles/variables";
+
 .navbar {
   position: sticky;
   top: 0;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  background-color: #013914;
-  transition: 0.5s all ease;
+  justify-content: center;
+  background-color: $obsidian;
   z-index: 999;
+  height: 80px;
 
-  &.active {
-    background-color: white;
-    color: black;
+  // Default state for transparent navbar
+  color: $white;
 
-    .links {
-      color: black !important;
-      font-weight: 500 !important;
-    }
-    .text {
-      color: black !important;
-    }
-    button {
-      color: #1dbf73 !important;
-      border: 0.5px solid #1dbf73 !important;
-      background: transparent !important;
-    }
-  }
   .container {
     width: 1200px;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     padding: 20px 0;
+
     .logo {
       font-size: 34px;
       font-weight: bold;
       .text {
-        color: white;
+        color: $white; // Explicitly set to white
       }
       .dot {
-        color: #1dbf73;
+        color: $limoncello;
       }
     }
+
     .links {
       display: flex;
       gap: 24px;
       align-items: center;
-      color: white;
-      cursor: pointer;
       font-family: "Montserrat", sans-serif;
       font-weight: 500;
+      color: $white; // Explicitly set to white
+
+      .link {
+        transition: color 0.2s ease-in-out;
+        &:hover {
+          color: $limoncello;
+        }
+      }
 
       .user {
         display: flex;
         align-items: center;
-        gap: 2;
+        gap: 10px;
         cursor: pointer;
         position: relative;
 
@@ -61,7 +57,6 @@
           height: 32px;
           object-fit: cover;
           border-radius: 50%;
-          margin-right: 10px;
         }
 
         .options {
@@ -69,46 +64,55 @@
           top: 50px;
           right: 0;
           padding: 20px;
-          background-color: white;
-          border: 1px solid lightgray;
+          background-color: $obsidian;
+          border: 1px solid $cloud;
           border-radius: 10px;
           display: flex;
           flex-direction: column;
           gap: 10px;
-          align-items: start;
-          color: gray;
+          color: $white;
           width: 200px;
           font-weight: 300;
         }
       }
 
       button {
-        color: white;
+        color: $obsidian;
+        background-color: $limoncello;
         padding: 10px 20px;
-        border: 1px solid white;
+        border: 1px solid $limoncello;
         border-radius: 5px;
-        background: transparent;
         cursor: pointer;
+        font-weight: 500;
+        transition: all 0.3s ease;
 
         &:hover {
-          background: #1dbf73;
-          border-color: #1dbf73;
+          background: darken($limoncello, 10%);
+          border-color: darken($limoncello, 10%);
         }
       }
     }
   }
-  hr {
-    width: 100%;
-    height: 0;
-    border: 0.5px solid lightgray;
+
+  // Active state (scrolled or on other pages)
+  &.active {
+    background-color: $obsidian;
+    
+
+    .logo .text,
+    .links {
+      color: $white; // Change to black on scroll
+    }
   }
-  .menu {
-    width: 1400px;
-    padding: 10px 0;
-    display: flex;
-    justify-content: space-between;
-    color: gray;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
+}
+
+.logo {
+  .logo-img {
+    height: 180px; /* Adjust as needed */
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .text {
+    vertical-align: middle;
   }
 }

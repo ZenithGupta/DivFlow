@@ -7,38 +7,38 @@ const Features = () => {
       <div className="features">
         <div className="container">
           <div className="item">
-            <h1>A whole world of freelance talent at your fingertip</h1>
+            <h1 style={{color:"#B9FF66"}}>A Whole World of Freelance Talent at your fingertips</h1>
             <div className="title">
-              <img src="./img/check.png" />
+              <img src="./img/check.png" alt="check icon" />
               The best for every budget
             </div>
             <p>
               Find high-quality services at every price point. No hourly rates,
-              just projcet-baesd pricing.
+              just project-based pricing.
             </p>
             <div className="title">
-              <img src="./img/check.png" />
-              The best for every budget
+              <img src="./img/check.png" alt="check icon" />
+              Quality work done quickly
             </div>
             <p>
-              Find high-quality services at every price point. No hourly rates,
-              just projcet-baesd pricing.
+              Find the right freelancer to begin working on your project within
+              minutes.
             </p>
             <div className="title">
-              <img src="./img/check.png" />
-              The best for every budget
+              <img src="./img/check.png" alt="check icon" />
+              Protected payments, every time
             </div>
             <p>
-              Find high-quality services at every price point. No hourly rates,
-              just projcet-baesd pricing.
+              Always know what you'll pay upfront. Your payment isn't released
+              until you approve the work.
             </p>
             <div className="title">
-              <img src="./img/check.png" />
-              The best for every budget
+              <img src="./img/check.png" alt="check icon" />
+              24/7 support
             </div>
             <p>
-              Find high-quality services at every price point. No hourly rates,
-              just projcet-baesd pricing.
+              Questions? Our round-the-clock support team is available to help
+              anytime, anywhere.
             </p>
           </div>
           <div className="item">
@@ -51,10 +51,10 @@ const Features = () => {
           </div>
         </div>
       </div>
-      <div className="features bg-blue">
+      <div className="features bg-limoncello">
         <div className="container">
           <div className="item">
-            <h2>fiverr business.</h2>
+            <h2>DivFlow Business.</h2>
             <h1>
               A solution built for <span className="italic">business</span>
             </h1>
@@ -62,29 +62,24 @@ const Features = () => {
               Upgrade to a curated experience to access vetted talent and
               exclusive tools
             </p>
-            <div className="title">
-              <img src="./img/check.png" />
+            <div className="title" style={{color:"black"}}>
+              <img src="./img/check.png" alt="check icon" />
               Talent matching
             </div>
-            <div className="title">
-              <img src="./img/check.png" />
+            <div className="title"  style={{color:"black"}}>
+              <img src="./img/check.png" alt="check icon" />
               Dedicated account management
             </div>
-            <div className="title">
-              <img src="./img/check.png" />
+            <div className="title"  style={{color:"black"}}>
+              <img src="./img/check.png" alt="check icon" />
               Team collaboration tools
             </div>
-            <div className="title">
-              <img src="./img/check.png" />
-              Business payment solutions
-            </div>
             <div className="button-container">
-              <button>Explore Fiverr Business</button>
+              <button>Explore DivFlow Business</button>
             </div>
           </div>
-            <div className="item">
-            {/* FIX: Replaced the broken image link with a working one */}
-            <img src="https://fiverr-res.cloudinary.com/q_auto,f_auto,w_870,dpr_2.0/v1/attachments/generic_asset/asset/51c34d75425619a99ad9a770335ea52f-1690284929367/business-desktop-2x.png" />
+          <div className="item">
+            <img src="./img/business.webp" alt="Business Solutions" />
           </div>
         </div>
       </div>

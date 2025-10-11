@@ -1,30 +1,42 @@
 import React, { useEffect } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import request from "../../utils/request.utils";
+import "./Success.scss"; // Assuming you have some basic styling here
 
 const Success = () => {
-  const navigate = useNavigate();
   const { search } = useLocation();
-
+  const navigate = useNavigate();
   const params = new URLSearchParams(search);
-  const payment_intent = params.get("payment_intent");
+  const paymentIntentId = params.get("payment_intent");
 
   useEffect(() => {
-    const makeRequest = async () => {
+    const confirmPayment = async () => {
       try {
-        await request.patch(`/gigs/order/${payment_intent}`);
-        setTimeout(() => navigate("/orders"), 5000);
+        await request.patch(`/orders/${paymentIntentId}`); // Corrected path to directly target /orders/:paymentIntentId
+        navigate("/orders"); // Redirect to orders page after confirmation
       } catch (err) {
-        console.log(err);
+        console.error("Error confirming payment:", err);
+        // You might want to navigate to an error page or show a message
+        navigate("/"); // Or to a dedicated error page
       }
     };
-    makeRequest();
-  });
+
+    if (paymentIntentId) {
+      confirmPayment();
+    } else {
+      // If no paymentIntentId, something went wrong or user navigated directly
+      navigate("/");
+    }
+  }, [paymentIntentId, navigate]);
 
   return (
-    <div>
-      Payment Successful. Redirecting to orders page please do not close the
-      page.
+    <div className="success">
+      <div className="success-container">
+        <img src="/img/success-icon.png" alt="Success" /> {/* Optional: Add a success icon */}
+        <h2>Payment Successful!</h2>
+        <p>Your order is being processed. You will be redirected to your orders page shortly.</p>
+        <p>If not, click <a onClick={() => navigate("/orders")}>here</a>.</p>
+      </div>
     </div>
   );
 };

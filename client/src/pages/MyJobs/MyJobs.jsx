@@ -24,17 +24,17 @@ const MyJobs = () => {
                 </div>
                 <div className="job-list">
                     {jobs.length === 0 ? (
-                        <p>You haven't posted any jobs yet.</p>
+                        <p className="no-jobs-message">You haven't posted any jobs yet.</p>
                     ) : (
                         jobs.map(job => (
                             <div className="job-card" key={job._id}>
                                 <div className="job-info">
                                     <h3>{job.title}</h3>
-                                    <p className="status">Status: <span>{job.status}</span></p>
+                                    <p className="status">Status: <span className={`status-${job.status}`}>{job.status}</span></p>
                                 </div>
                                 <div className="job-details">
-                                    <p>Budget: ${job.budget}</p>
-                                    <p>Delivery: {job.deliveryTime} days</p>
+                                    <p><strong>Budget:</strong> ${job.budget}</p>
+                                    <p><strong>Delivery:</strong> {job.deliveryTime} days</p>
                                     <Link to={`/my-jobs/${job._id}/bids`}>
                                         <button className="view-bids">View Bids</button>
                                     </Link>

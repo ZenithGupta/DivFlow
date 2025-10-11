@@ -1,8 +1,9 @@
+@import "../../styles/variables";
+
 .task-card {
-    background-color: #fff;
+    background-color: lighten($obsidian, 7%);
     border-radius: 6px;
     padding: 15px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
     cursor: grab;
 
     .task-header {
@@ -13,7 +14,8 @@
 
         h4 {
             margin: 0;
-            font-size: 16px;
+            font-size: 1rem;
+            font-weight: 500;
         }
         .assigned-to img {
             width: 30px;
@@ -23,8 +25,8 @@
     }
 
     .task-desc {
-        font-size: 14px;
-        color: #666;
+        font-size: 0.9rem;
+        color: $pewter;
         margin-bottom: 15px;
     }
 
@@ -32,14 +34,16 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-size: 13px;
+        font-size: 0.8rem;
 
         .deadline {
-            color: #888;
+            color: $pewter;
         }
 
         select {
-            border: 1px solid #ccc;
+            border: 1px solid $pewter;
+            background-color: lighten($obsidian, 10%);
+            color: $white;
             border-radius: 4px;
             padding: 4px 6px;
         }
@@ -50,9 +54,9 @@
             border-radius: 12px;
             text-transform: capitalize;
             
-            &.todo { background-color: #f0f0f0; color: #555; }
-            &.in-progress { background-color: #e6f7ff; color: #1890ff; }
-            &.completed { background-color: #f6ffed; color: #52c41a; }
+            &.todo { background-color: rgba(240, 240, 240, 0.1); color: $pewter; }
+            &.in-progress { background-color: rgba(24, 144, 255, 0.1); color: #1890ff; }
+            &.completed { background-color: rgba(82, 196, 26, 0.1); color: #52c41a; }
         }
     }
 }

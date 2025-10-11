@@ -1,3 +1,5 @@
+@import "../../styles/variables";
+
 .slide {
   display: flex;
   justify-content: center;
@@ -10,12 +12,17 @@
     .carousel-next {
       width: 50px;
       height: 50px;
-      background-color: rgb(230, 230, 230);
+      background-color: lighten($obsidian, 15%);
       border-radius: 50%;
       position: absolute;
       top: 0;
       bottom: 0;
       margin: auto;
+      border: 1px solid $pewter;
+
+      &:hover {
+        background-color: lighten($obsidian, 25%);
+      }
     }
   }
 }

@@ -1,10 +1,16 @@
+@import "./styles/variables";
+@import "./styles/fonts";
+
 *{
     padding: 0;
     margin: 0;
     box-sizing: border-box;
 
     body{
-        font-family: "Montserrat", sans-serif;
+        font-family: $font-primary;
+        font-weight: 400; // Default to regular weight
+        background-color: $obsidian;
+        color: $white;
     }
 
     .link{
